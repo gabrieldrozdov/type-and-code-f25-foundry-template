@@ -1,0 +1,303 @@
+/* ———————————————————————————————— */
+/* LOADING IN FONTS */
+/* ———————————————————————————————— */
+/* Note that to access our fonts, we need to go to the parent folder first using ../ */
+/* This is called a relative URL or a file path */
+/* To learn more about file paths, check out this site: https://pathfinder.gdwithgd.com/ */
+@font-face {
+	font-family: "AUTHENTIC Remixed";
+	src: url("../fonts/TMT-AUTHENTICRemixedVF.ttf");
+}
+@font-face {
+	font-family: "Bashful";
+	src: url("../fonts/TMT-BashfulVF.ttf");
+}
+@font-face {
+	font-family: "PowerPack";
+	src: url("../fonts/TMT-PowerPackVF.ttf");
+}
+
+/* ———————————————————————————————— */
+/* DEFAULTS */
+/* ———————————————————————————————— */
+* {
+	/* Fixing the box-sizing issue */
+	/* Explanation: https://www.w3schools.com/css/css3_box-sizing.asp */
+	box-sizing: border-box;
+
+	/* Setting all default margin and padding to 0, because elements have pretty arbitary initial settings */
+	margin: 0;
+	padding: 0;
+}
+body {
+	/* Our default font */
+	font-family: "AUTHENTIC Remixed", sans-serif;
+
+	/* Our default variable font settings */
+	/* This depends on what font you’re using */
+	font-variation-settings: "XAXI" 0, "YAXI" 0;
+}
+
+/* ———————————————————————————————— */
+/* NAVIGATION */
+/* ———————————————————————————————— */
+.nav {
+	/* Stick to the top of the screen */
+	position: sticky;
+	top: 0;
+
+	/* Flow content (children) horizontally */
+	display: flex;
+	gap: 10px; /* space between elements */
+
+	/* Push children to the right (only works with flexbox) */
+	justify-content: end;
+
+	/* Box styling */
+	padding: 10px;
+	background-color: rgba(255,255,255,.5); /* half opacity white */
+
+	/* Blur items behind it */
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px); /* this is needed for the effect to work in Safari */
+}
+.nav-link {
+	text-decoration: none; /* no underline */
+	color: blue;
+	transition: letter-spacing .5s, color 2s;
+}
+.nav-link:hover {
+	color: yellow;
+	letter-spacing: 10px;
+}
+.nav-link:active {
+
+}
+
+/* ———————————————————————————————— */
+/* HEADER */
+/* ———————————————————————————————— */
+.header {
+	/* Box styling */
+	background-color: blue;
+	padding: 20px;
+
+	/* Type styling */
+	color: white;
+}
+.header-title {
+	/* Font styling (based on viewport width */
+	font-size: 10vw;
+	line-height: 1em;
+	text-align: center;
+	color: yellow;
+
+	/* Spacing */
+	margin-bottom: 20px;
+
+	/* Animation */
+	animation-name: header-anim;
+	animation-duration: 1s;
+	animation-timing-function: ease-in-out; /* https://easings.net/ */
+	animation-iteration-count: infinite;
+}
+.header-desc {
+	/* Font styling (color inherited from parent */
+	font-size: 24px;
+	line-height: 1.4em;
+
+	/* No bigger than 1000px */
+	max-width: 1000px;
+
+	/* As big as possible */
+	width: 100%;
+
+	/* Push to the middle */
+	margin: 0 auto;
+}
+
+/* Animation for the header */
+@keyframes header-anim {
+	0% {
+		font-variation-settings: "XAXI" 0, "YAXI" 0;
+	}
+	25% {
+		font-variation-settings: "XAXI" 100, "YAXI" 0;
+	}
+	50% {
+		font-variation-settings: "XAXI" -100, "YAXI" 0;
+	}
+	75% {
+		font-variation-settings: "XAXI" 100, "YAXI" 100;
+	}
+	100% {
+		font-variation-settings: "XAXI" 0, "YAXI" 0;
+	}
+}
+
+/* ———————————————————————————————— */
+/* FONTS LIST */
+/* ———————————————————————————————— */
+.fonts {
+
+}
+.font {
+	max-width: 1200px; /* No bigger than 1200px */
+	width: 100%; /* As big as possible */
+	margin: 0 auto; /* Push to middle */
+	padding: 40px;
+}
+.font-info {
+	/* Display as a grid */
+	display: grid;
+	gap: 20px; /* Space between columns */
+
+	/* First column half the size as the second */
+	grid-template-columns: 1fr 2fr;
+
+	margin-bottom: 80px;
+}
+.font-info-title {
+
+}
+.font-info-desc {
+
+}
+.font-info-desc-paragraph {
+	margin-bottom: 20px;
+}
+.font-info-desc-link {
+	display: block;
+	text-decoration: none;
+	border: 1px solid black;
+	padding: 5px;
+	margin-top: 10px;
+}
+.font-info-desc-link:hover {
+	background-color: black;
+	color: white;
+}
+.font-info-desc-link:active {
+	opacity: .5;
+}
+
+/* Font grid example */
+.font-grid {
+	display: grid; /* Display as a grid */
+	grid-template-columns: repeat(6, 1fr); /* 6 columns, equal size */
+}
+.font-grid span {
+	padding: 40px;
+	background-color: black;
+	text-align: center;
+	color: white;
+	transition: 1s;
+}
+.font-grid span:hover {
+	transform: scale(3) rotate(360deg);
+	background-color: yellow;
+	color: black;
+
+	/* Animation */
+	animation-name: header-anim;
+	animation-duration: 1s;
+	animation-timing-function: ease-in-out; /* https://easings.net/ */
+	animation-iteration-count: infinite;
+}
+
+/* Font lines example */
+.font-line {
+	/* Font settings */
+	font-family: "Bashful";
+	font-variation-settings: "BASH" 0;
+	font-size: 70px;
+}
+.font-line-row {
+	/* Change to flex to allow horizontal layout */
+	display: flex;
+
+	/* Wrap if screen too small */
+	flex-wrap: wrap;
+}
+.font-line span {
+	/* Flex child, grow to take up as much space as possible */
+	flex-grow: 1;
+
+	/* Normal styling */
+	background-color: black;
+	border-radius: 50%;
+	padding: 50px;
+	color: white;
+	text-align: center;
+
+	/* Transition */
+	transition: 1s;
+}
+.font-line span:hover {
+	/* Grow to take up much more space than siblings */
+	flex-grow: 10;
+
+	/* Change variation settings */
+	font-variation-settings: "BASH" 100;
+	background-color: yellow;
+	color: black;
+}
+
+/* Font scroll example */
+.font-scroll {
+	font-size: 25vw; /* huge font size */
+	overflow: scroll; /* scroll to show content if too large */
+	background-color: black;
+	color: white;
+	display: flex; /* horizontal flow */
+
+	/* Font styling */
+	font-family: "PowerPack";
+	font-variation-settings: "CHRG" 0, "POWR" 100;
+
+	/* Animation */
+	animation-name: font-scroll-example;
+	animation-duration: 1s;
+	animation-timing-function: ease-in-out; /* https://easings.net/ */
+	animation-iteration-count: infinite;
+	animation-direction: alternate;
+}
+@keyframes font-scroll-example {
+	0% {
+		font-variation-settings: "CHRG" 0, "POWR" 100;
+	}
+	100% {
+		font-variation-settings: "CHRG" 100, "POWR" 100;
+	}
+}
+
+/* ———————————————————————————————— */
+/* FOOTER */
+/* ———————————————————————————————— */
+.footer {
+	background-color: black;
+	padding: 80px;
+	color: white;
+}
+
+/* ———————————————————————————————— */
+/* MOBILE STYLES */
+/* ———————————————————————————————— */
+@media only screen and (max-width: 800px) {
+	.nav {
+		/* Hide nav when it doesnt fit well */
+		display: none;
+	}
+	.header-title {
+		/* Mobile-friendly font size */
+		font-size: 24px;
+	}
+	.font-info {
+		/* Change from two columns to one column */
+		grid-template-columns: 1fr;
+	}
+	.font-grid {
+		/* Fewer columns */
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
